@@ -1,0 +1,23 @@
+schema_version = "1.0.0"
+
+# Ids and the plugin's action ids are a contract: never rename.
+id = "nervedeck"
+version = "1.0.0"
+name = "NerveDeck"
+tagline = "Control Blender from NerveDeck dials and keys"
+maintainer = "NerveDeck <support@harshalkudale.com>"
+type = "add-on"
+website = "https://github.com/NerveDeck/nervedeck-blender-companion"
+tags = ["Animation", "User Interface", "System"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:MIT"]
+copyright = ["2026 The NerveDeck authors"]
+
+[permissions]
+network = "Connect to the NerveDeck app on this computer (127.0.0.1) only"
+files = "Read the connection file NerveDeck writes in its settings folder"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "*.zip"]

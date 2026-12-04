@@ -1,0 +1,103 @@
+# Every push to master runs this. When the version in addon/blender_manifest.toml has no release
+# yet, it runs CI, creates the tag v<version> and a GitHub release with the extension zip, then
+# uploads it to extensions.blender.org as a new version of the `nervedeck` extension. A push that
+# doesn't bump the version only runs CI.
+#
+# The upload is skipped (with a warning) until the BLENDER_EXTENSIONS_TOKEN secret is set in the
+# `release` environment; see CONTRIBUTING.md. Actions → Release → Run workflow on master for a
+# version that already has a release skips the release and only retries the upload.
+name: Release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency: release
+
+jobs:
+  ci:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write # tag and GitHub release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.tag.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: echo "version=$(python3 -c 'import tomllib; print(tomllib.load(open("addon/blender_manifest.toml", "rb"))["version"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: nervedeck-blender-companion
+          path: dist
+      - name: Tag and GitHub release
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            if [ "$GITHUB_EVENT_NAME" = push ]; then
+              echo "::notice::$tag is already released; bump the version in addon/blender_manifest.toml to ship this push"
+              exit 0
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            released=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+            if [ "$released" != "$GITHUB_SHA" ]; then
+              echo "::warning::$tag was released from ${released:0:7}, not this commit. Nothing new ships unless you bump the version in addon/blender_manifest.toml; retrying the upload for $tag only."
+            else
+              echo "::notice::$tag is already released; retrying the upload only"
+            fi
+            exit 0
+          fi
+          awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > notes.md
+          gh release create "$tag" "dist/nervedeck-$VERSION.zip" --target "$GITHUB_SHA" \
+            --title "NerveDeck add-on for Blender $VERSION" --notes-file notes.md
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+  extensions:
+    # extensions.blender.org: POST /api/v1/extensions/<id>/versions/upload/ with a personal token
+    # (developer.blender.org/docs/features/extensions/ci_cd/). The first version is submitted by
+    # hand on the website; this uploads every later one.
+    needs: release
+    if: needs.release.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nervedeck-blender-companion
+          path: dist
+      - name: Upload to extensions.blender.org
+        env:
+          TOKEN: ${{ secrets.BLENDER_EXTENSIONS_TOKEN }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::BLENDER_EXTENSIONS_TOKEN is not set in the release environment; skipped the extensions.blender.org upload."
+            exit 0
+          fi
+          awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > notes.md
+          code=$(curl -sS -o response.json -w '%{http_code}' -X POST \
+            "https://extensions.blender.org/api/v1/extensions/nervedeck/versions/upload/" \
+            -H "Authorization: bearer $TOKEN" \
+            -F "version_file=@dist/nervedeck-$VERSION.zip" \
+            -F "release_notes=<notes.md")
+          cat response.json; echo
+          if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
+            echo "::notice::Uploaded $VERSION; it appears once the version is approved (if review applies)."
+          elif grep -qiE 'already (exists|uploaded)|version.*exists' response.json; then
+            echo "::notice::extensions.blender.org already has $VERSION"
+          else
+            echo "::error::extensions.blender.org answered HTTP $code"
+            exit 1
+          fi
