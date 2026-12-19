@@ -1,6 +1,6 @@
 # NerveDeck add-on for Blender
 
-A Blender add-on (extension) that lets the [NerveDeck](https://nervedeck.harshalkudale.com) Blender
+A Blender add-on (extension) that lets the [NerveDeck](https://github.com/NerveDeck/nervedeck) Blender
 plugin control Blender through Blender's own Python API, instead of sending keyboard shortcuts.
 Turn a dial to scrub the timeline, size the brush or move the selected objects; press a key to
 switch workspace, change the viewport shading or render. Keys show live values: the frame, the
@@ -50,3 +50,10 @@ It connects only to NerveDeck on your own computer and collects nothing: see
 See [CONTRIBUTING.md](CONTRIBUTING.md). This is one of the
 [NerveDeck companions](https://github.com/NerveDeck/nervedeck-companion); the plugin it talks to is
 [`blender`](https://github.com/NerveDeck/nervedeck-plugins/tree/master/blender) in nervedeck-plugins.
+
+## License
+
+GNU GPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT). The
+rest of NerveDeck is AGPL; Blender's extension platform accepts only GPL-3.0-or-later for add-ons.
+Contributions go under the [CLA](https://github.com/NerveDeck/.github/blob/master/CLA.md). "NerveDeck" is a
+trademark, see [TRADEMARKS](https://github.com/NerveDeck/.github/blob/master/TRADEMARKS.md).
