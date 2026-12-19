@@ -15,5 +15,5 @@ The NerveDeck add-on for Blender:
 - **stores only** a random install id in its own extension folder (so NerveDeck can tell your
   Blender apart from another one) and its on/off setting in Blender's preferences.
 
-For NerveDeck itself see the [NerveDeck privacy policy](https://nervedeck.harshalkudale.com/legal/privacy).
-Questions: support@harshalkudale.com.
+For NerveDeck itself see the [NerveDeck privacy policy](https://github.com/NerveDeck/nervedeck/blob/master/app/src/legal/privacy.md).
+Questions: open an issue at https://github.com/NerveDeck/nervedeck-blender-companion/issues.
