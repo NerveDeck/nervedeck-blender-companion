@@ -53,6 +53,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). This is one of the
 
 ## License
 
-GNU AGPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT).
+GNU GPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT). The
+rest of NerveDeck is AGPL; Blender's extension platform accepts only GPL-3.0-or-later for add-ons.
 Contributions go under the [CLA](https://github.com/NerveDeck/.github/blob/master/CLA.md). "NerveDeck" is a
 trademark, see [TRADEMARKS](https://github.com/NerveDeck/.github/blob/master/TRADEMARKS.md).
