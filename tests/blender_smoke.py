@@ -94,7 +94,7 @@ def main():
         assert s.pump_until(lambda: hub.order, 10), "no link"
         hello = hub.frames[0]
         assert hello["plugin"] == "blender-" + {"win32": "windows", "darwin": "macos"}.get(sys.platform, "linux"), hello
-        assert hello["app"] == "blender" and hello["version"] == "1.0.0" and hello["token"] == hub.token, hello
+        assert hello["app"] == "blender" and hello["version"] == "1.0.1" and hello["token"] == hub.token, hello
         assert s.pump_until(lambda: any(e == "state" for e, _ in events), 5), "no state event"
         st = [p for e, p in events if e == "state"][-1]
         assert st["mode"] == "OBJECT" and st["object"] == "Cube" and st["frame"] == 1, st

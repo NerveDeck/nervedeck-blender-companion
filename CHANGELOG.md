@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- The add-on is now licensed under GPL-3.0-or-later (it was MIT), the licence Blender Extensions accepts.
+- The maintainer entry points to the project on GitHub.
+
 ## 1.0.0
 
 - First release, for Blender 4.2 and newer on Windows, macOS and Linux.
