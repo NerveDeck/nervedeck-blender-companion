@@ -36,10 +36,10 @@ blender --command extension build --source-dir addon --output-dir dist
 
 # headless; BLENDER_USER_RESOURCES keeps the test install out of your own Blender settings
 BLENDER_USER_RESOURCES=$(mktemp -d) blender --background --factory-startup --python-exit-code 1 \
-  --python tests/blender_smoke.py -- dist/nervedeck-1.0.0.zip
+  --python tests/blender_smoke.py -- dist/nervedeck-1.0.1.zip
 
 # with the real plugin: cargo build -p blender in nervedeck-plugins
-python3 tests/e2e_plugin.py ../../nervedeck-plugins/target/debug/blender blender dist/nervedeck-1.0.0.zip
+python3 tests/e2e_plugin.py ../../nervedeck-plugins/target/debug/blender blender dist/nervedeck-1.0.1.zip
 ```
 
 Background Blender has no undo stack, no playback, no render window and doesn't run the event

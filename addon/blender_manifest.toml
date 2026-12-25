@@ -2,7 +2,7 @@ schema_version = "1.0.0"
 
 # Ids and the plugin's action ids are a contract: never rename.
 id = "nervedeck"
-version = "1.0.0"
+version = "1.0.1"
 name = "NerveDeck"
 tagline = "Control Blender from NerveDeck dials and keys"
 maintainer = "NerveDeck contributors <https://github.com/NerveDeck/nervedeck-blender-companion>"
