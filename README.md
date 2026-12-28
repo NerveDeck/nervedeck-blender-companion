@@ -51,6 +51,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). This is one of the
 [NerveDeck companions](https://github.com/NerveDeck/nervedeck-companion); the plugin it talks to is
 [`blender`](https://github.com/NerveDeck/nervedeck-plugins/tree/master/blender) in nervedeck-plugins.
 
+## Support
+
+If NerveDeck helps you, you can buy me a coffee on Ko-fi or sponsor the work on GitHub.
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
+
 ## License
 
 GNU GPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (versions released before were MIT). The
